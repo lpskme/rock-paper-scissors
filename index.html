@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>بازی سنگ، کاغذ، قیچی</title>
+<style>
+    body {
+        font-family: 'Tahoma', sans-serif;
+        background: linear-gradient(135deg, #1f1c2c, #928dab);
+        color: white;
+        text-align: center;
+        margin: 0;
+        direction: rtl;
+    }
+    h1 {
+        padding: 20px;
+    }
+    .score {
+        font-size: 20px;
+        margin-top: 10px;
+    }
+    .choices {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        margin-top: 30px;
+        flex-wrap: wrap;
+    }
+    .choice {
+        background: rgba(255,255,255,0.1);
+        border-radius: 12px;
+        padding: 10px;
+        transition: 0.3s;
+        cursor: pointer;
+        width: 120px;
+    }
+    .choice:hover {
+        background: rgba(255,255,255,0.2);
+        transform: scale(1.05);
+    }
+    .choice img {
+        width: 100px;
+        height: 100px;
+        object-fit: contain;
+    }
+    .label {
+        margin-top: 5px;
+        font-weight: bold;
+    }
+    .result {
+        margin-top: 30px;
+        font-size: 18px;
+    }
+</style>
+</head>
+<body>
+
+<h1>🎮 بازی سنگ، کاغذ، قیچی</h1>
+<div class="score">امتیاز شما: <span id="user-score">0</span> | امتیاز کامپیوتر: <span id="computer-score">0</span></div>
+
+<div class="choices">
+    <div class="choice" onclick="play('سنگ')">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/0/02/Rock-paper-scissors_rock.png" alt="سنگ">
+        <div class="label">سنگ</div>
+    </div>
+    <div class="choice" onclick="play('کاغذ')">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/3/3f/Rock-paper-scissors_paper.png" alt="کاغذ">
+        <div class="label">کاغذ</div>
+    </div>
+    <div class="choice" onclick="play('قیچی')">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/5/5f/Rock-paper-scissors_scissors.png" alt="قیچی">
+        <div class="label">قیچی</div>
+    </div>
+</div>
+
+<div class="result" id="result">بازی رو شروع کن...</div>
+
+<script>
+let userScore = 0;
+let computerScore = 0;
+const userScore_span = document.getElementById("user-score");
+const computerScore_span = document.getElementById("computer-score");
+const result_div = document.getElementById("result");
+
+const choices = ["سنگ", "کاغذ", "قیچی"];
+
+function play(userChoice) {
+    const computerChoice = choices[Math.floor(Math.random() * choices.length)];
+    let result = "";
+
+    if (userChoice === computerChoice) {
+        result = "مساوی شد!";
+    } else if (
+        (userChoice === "سنگ" && computerChoice === "قیچی") ||
+        (userChoice === "کاغذ" && computerChoice === "سنگ") ||
+        (userChoice === "قیچی" && computerChoice === "کاغذ")
+    ) {
+        userScore++;
+        result = "بردی! 🎉";
+    } else {
+        computerScore++;
+        result = "باختی! 😢";
+    }
+
+    userScore_span.textContent = userScore;
+    computerScore_span.textContent = computerScore;
+    result_div.textContent = `انتخاب تو: ${userChoice} | انتخاب کامپیوتر: ${computerChoice} → ${result}`;
+}
+</script>
+
+</body>
+</html>
